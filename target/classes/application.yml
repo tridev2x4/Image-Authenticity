@@ -1,0 +1,29 @@
+server:
+  port: 8021
+  servlet:
+    context-path: /image-authenticity
+spring:
+  application:
+    name: image-authenticity-forensics
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+forensics:
+  image-root: ${IMAGE_ROOT:../image_validation/}
+  max-file-bytes: 20971520
+  #exiftool-command: ${EXIFTOOL_COMMAND:exiftool}
+  exiftool-command: ${EXIFTOOL_COMMAND:../image_validation/ExifTool/exiftool.exe}
+  c2patool-command: ${C2PATOOL_COMMAND:../image_validation/c2patool/c2patool.exe}
+  command-timeout-seconds: 20
+  ela-jpeg-quality: 90
+  copy-move-block-size: 16
+  copy-move-stride: 8
+  artifact-root: ${FORENSICS_ARTIFACT_ROOT:../image_validation/analysis-artifacts}
+  tesseract-command: "C:/Program Files/Tesseract-OCR/tesseract.exe"
+  ocr-timeout-seconds: 30
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
